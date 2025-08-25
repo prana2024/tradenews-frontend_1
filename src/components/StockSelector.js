@@ -12,7 +12,8 @@ const StockNewsAnalyzer = () => {
   const startWebSocket = () => {
     console.log("🔌 Attempting to connect WebSocket...");
 
-    wsRef.current = new WebSocket('ws://127.0.0.1:8000/ws/news/');
+    // ✅ Use deployed backend WebSocket endpoint
+    wsRef.current = new WebSocket('wss://tradenews-backend-1.onrender.com/ws/news/');
 
     wsRef.current.onopen = () => {
       console.log('✅ WebSocket connected');
@@ -98,7 +99,7 @@ const StockNewsAnalyzer = () => {
   }, []);
 
   return (
-    <div class="center-wrapper">
+    <div className="center-wrapper">
       <div className="analyzer-container">
         <div className="header">
           <h1 className="heading">
@@ -160,7 +161,6 @@ const StockNewsAnalyzer = () => {
               }),
             }}
           />
-
         </div>
 
         {selectedStock && !loading && (
@@ -180,12 +180,14 @@ const StockNewsAnalyzer = () => {
 
         <div className="news-blocks">
           {newsSummaries.map((news, idx) => {
-            // Determine recommendation class
             const recommendationClass =
-              news.traderAdvice?.ifNotInPosition?.toLowerCase().includes('buy') ? 'buy' :
-                news.traderAdvice?.ifNotInPosition?.toLowerCase().includes('hold') ? 'hold' :
-                  news.traderAdvice?.ifNotInPosition?.toLowerCase().includes('sell') ? 'sell' :
-                    '';
+              news.traderAdvice?.ifNotInPosition?.toLowerCase().includes('buy')
+                ? 'buy'
+                : news.traderAdvice?.ifNotInPosition?.toLowerCase().includes('hold')
+                ? 'hold'
+                : news.traderAdvice?.ifNotInPosition?.toLowerCase().includes('sell')
+                ? 'sell'
+                : '';
 
             return (
               <div key={idx} className={`news-card ${news.sentiment}`}>
@@ -223,7 +225,6 @@ const StockNewsAnalyzer = () => {
         </div>
       </div>
     </div>
-
   );
 };
 
